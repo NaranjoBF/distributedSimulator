@@ -101,3 +101,13 @@ now another question pops up in my mind, what is the full set of data points tha
 because we'll start simple with just gravity, I'll ignore intrinsic forces for now and I'll just set the gravity as part of the world state, velocity does need to be part of the ball state though, because it constantly changes as the ball moves.
 
 Regarding units, velocity and position are both pairs of x/y values, but they're not both the same units, I think units matter because conversion might be required, YAGNI though, we could use a Point struct for both, for now, but maybe Point is not the best choice of name, how about Vector? I don't love it because it overlaps with other concepts (like auto-resizing collections, e.g. rust's vec).
+
+## The engine interface
+
+So far we've built a World that has the ability to hold a collection of Balls with state and advance that state by following simple velocity and position equations given a time delta, there are 2 problems with that: the client code won't use fixed point arithmetic (because rendering libraries take floats as it is supported by hardware better), and large delta times cause issues like tunneling, so, we must implement the "fix your step" pattern using floating point delta time.
+
+For this we have a choice of public interface, the World itself could have a new method that takes the float, and maybe we can make the existing one that takes a fixed point delta private, that would make it clear that the external clients must use the floating point implementation, this however would also have implications on how to deal with objects that live in the client code, Balls may also have a floating point interface then, either that, or we keep the fixed point and we write some translation layer somewhere.
+
+Additionally, there must be some form of scaling factor, the physics engine should use standard units, probably meters for length would make sense just because it would be familiar and well documented, but screens use pixels, the rendering library of choice most likely has a "camera" implementation that supports zooming in and out anyway so this is probably trivial, but also suffers from needing a decision on the fixed/floating point choice and what public interface to use.
+
+To make things simpler to reason about and to limit the amount of flexibility (and complexity as a side effect), I think we'll use a fixed timestep defined as a constant for the fixed point delta, we can use a "advance_tick" interface or something like that, it doesn't even need to take a delta time, this should be private, and the public interface would be the advance_by(delta) we already have, just using floating point.

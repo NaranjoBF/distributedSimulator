@@ -8,6 +8,9 @@ pub struct World {
 }
 
 impl World {
+    pub const TICK_HZ: u32 = 60;
+    pub const TICK_SECS: Scalar = Scalar::from_bits((1i64 << 32) / Self::TICK_HZ as i64);
+
     pub const GRAVITY: Vec2D = Vec2D {
         x: Scalar::ZERO,
         y: Scalar::from_bits((98i64 << 32) / 10),
@@ -18,6 +21,10 @@ impl World {
             ball.velocity += secs * Self::GRAVITY;
             ball.position += secs * ball.velocity;
         });
+    }
+
+    pub fn advance_one_tick(&mut self) {
+        self.advance_by_delta_secs(Self::TICK_SECS);
     }
 }
 
