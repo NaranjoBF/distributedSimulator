@@ -7,7 +7,7 @@ I assume a rudimentary engine could be a basic transformer that takes a world ob
 1) Initialize world at t=0s
 2) do world.calculate_state(t=10) this would give us a new world (or it could update it in place) with all items with updated state
 
-This could be fine as a naive implementation but going forward to an arbitrary moment in the future could prove problematic due to performance right? say we just have particles that can bounce off the edges and each other, if I set a time long enough after initial conditions, I would have to somehow calculate the trajectories "frame by frame" so that collisions are detected and direction of movement is updated accordingly, the exact moment 2 objects collide is not necessarily going to fall precisely in whatever my choice of time increment is, because physics operate on continuous space, not on discrete increments, simulations are then lossy I suppose, but no idea how, just so that we don't waste a lot of time re-inventing the wheel (no matter how tempting it might be), I'll look it up
+This could be fine as a naive implementation but going forward to an arbitrary moment in the future could prove problematic due to performance right? say we just have particles that can bounce off the edges and each other, if I set a time long enough after initial conditions, I would have to somehow calculate the trajectories "frame by frame" so that collisions are detected and direction of movement is updated accordingly, the exact moment 2 objects collide is not necessarily going to fall precisely in whatever my choice of time increment is, because physics operate on continuous space, not on discrete increments, simulations are then lossy. 
 
 After a shot chat with AI I found that this is indeed a problem and the situation I was worrying about, i.e. where we miss a collision due to fast moving objects and too coarse time resolution, is called "tunneling", we can fix it by using
 
@@ -96,7 +96,7 @@ Finally, because we eventually want to make this work cross-platform determinist
 
 Fixed point arithmetic uses a big integer in which some bits represent the integer part and the rest represent the fractional part, this is totally deterministic but has disadvantages like limited world and object size due to integer overflowing, poor performance because floating point (the alternative) normally leverages FPUs (hardware), and implementation is more complex, our simple MVP doesn't need to worry about that for now though, so, see [ADR-20260926-01](../../adr/20260926-01-use-fixed-point-arithmetic.md)
 
-now another question pops up in my mind, what is the full set of data points that fully define the state of a ball?, I guess position and velocity are a minimum, but how about acceleration or force? I guess force could be an intrinsic property (e.g. in a rocket), or could be something the environment applies (e.g. gravity), how to model that?
+Now, what is the full set of data points that fully define the state of a ball?, I guess position and velocity are a minimum, but how about acceleration or force? I guess force could be an intrinsic property (e.g. in a rocket), or could be something the environment applies (e.g. gravity), how to model that?
 
 because we'll start simple with just gravity, I'll ignore intrinsic forces for now and I'll just set the gravity as part of the world state, velocity does need to be part of the ball state though, because it constantly changes as the ball moves.
 

@@ -9,6 +9,7 @@ pub struct World {
 
 impl World {
     pub const TICK_HZ: u32 = 60;
+    pub const TICK_SECS_F32: f32 = 1.0 / Self::TICK_HZ as f32;
     pub const TICK_SECS: Scalar = Scalar::from_bits((1i64 << 32) / Self::TICK_HZ as i64);
 
     pub const GRAVITY: Vec2D = Vec2D {
@@ -23,8 +24,18 @@ impl World {
         });
     }
 
+    pub fn advance_by_delta_secs_f32(&mut self, secs: f32) {
+        let ticks: usize = (secs * Self::TICK_HZ as f32).floor() as usize;
+        for _ in 0..ticks {
+            self.advance_one_tick();
+        }
+    }
+
     pub fn advance_one_tick(&mut self) {
-        self.advance_by_delta_secs(Self::TICK_SECS);
+        self.balls.iter_mut().for_each(|ball| {
+            ball.velocity += Self::TICK_SECS * Self::GRAVITY;
+            ball.position += Self::TICK_SECS * ball.velocity;
+        });
     }
 }
 
