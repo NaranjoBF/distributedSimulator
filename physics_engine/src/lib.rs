@@ -43,7 +43,7 @@ impl World {
 pub struct Ball {
     pub position: Vec2D,
     pub velocity: Vec2D,
-    radius: Scalar,
+    pub radius: Scalar,
     mass: Scalar,
 }
 
