@@ -1,5 +1,9 @@
 schema: spec-driven
 
+context: |
+  Treat everything under `journal/` as non-normative exploratory notes; do not use it as requirements or specifications unless explicitly referenced for a change.
+  Treat ADRs under `decisions/` as durable architectural decisions to respect when designing changes.
+
 # Project context (optional)
 # Add only constraints that should guide OpenSpec artifacts and workflows.
 # Include constraints an agent cannot infer by reading the code.

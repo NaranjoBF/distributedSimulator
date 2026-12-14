@@ -6,9 +6,9 @@ use physics_engine::{Ball, Vec2D, World};
 async fn main() {
     let mut world = World {
         balls: vec![
-            Ball::new(Vec2D::new(10, 2), Vec2D::new(0, 0), 1.into(), 1.into()).unwrap(),
-            Ball::new(Vec2D::new(20, 2), Vec2D::new(0, 0), 1.into(), 1.into()).unwrap(),
-            Ball::new(Vec2D::new(30, 2), Vec2D::new(0, 0), 1.into(), 1.into()).unwrap(),
+            Ball::new(Vec2D::new(10, 2), Vec2D::new(1, -5), 1.into(), 1.into()).unwrap(),
+            Ball::new(Vec2D::new(20, 2), Vec2D::new(2, 0), 1.into(), 1.into()).unwrap(),
+            Ball::new(Vec2D::new(30, 2), Vec2D::new(3, 0), 1.into(), 1.into()).unwrap(),
         ],
     };
 

@@ -4,7 +4,7 @@
   "topics": ["architecture", "infrastructure", "process"],
   "concerns": ["security", "performance", "ci"],
   "paths": {
-    "adrDir": "docs/adr",
+    "adrDir": "decisions",
     "outputs": {
       "effective": "effective.md",
       "graph": "graph.md",
